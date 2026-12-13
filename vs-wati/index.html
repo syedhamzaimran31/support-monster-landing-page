@@ -38,9 +38,9 @@ window.SM_GTM_ID = 'GTM-XXXXXXX';
 })(window, document, window.SM_GTM_ID);
 </script>
 <style>
-@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:optional;src:url(/assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Jakarta Fallback";src:local("Arial");size-adjust:104%;ascent-override:94%;descent-override:24%;line-gap-override:0%}
-:root{--ink:#2E0129;--fg:#111827;--fg2:#434B5E;--fg3:#5B6478;--mist:#F4F6FB;--cloud:#EEF1F7;--line:#E3E6EE;--white:#fff;--brand:#820076;--brand2:#C71890;--grad:linear-gradient(135deg,#820076 0%,#C71890 100%);--ok:#0F7B4A;--warn:#8A5A00;--no:#B42318;--wa:#0B6E3A;--r:14px;--sans:"Plus Jakarta Sans","Jakarta Fallback",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--ink:#2E0129;--fg:#111827;--fg2:#434B5E;--fg3:#5B6478;--mist:#F7F3FA;--cloud:#EEF1F7;--line:#E3E6EE;--white:#fff;--brand:#820076;--brand2:#C71890;--grad:linear-gradient(135deg,#820076 0%,#C71890 100%);--ok:#0F7B4A;--warn:#8A5A00;--no:#B42318;--wa:#0B6E3A;--r:14px;--sans:"Plus Jakarta Sans","Jakarta Fallback",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px;scroll-padding-bottom:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -116,7 +116,9 @@ section.alt{background:var(--mist);border-top:1px solid var(--line);border-botto
 /* table */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .tabs button{font:600 .9rem var(--sans);min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg2);cursor:pointer}
-.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(130,0,118,.25)}
+.tabs button:hover{border-color:var(--brand);color:var(--brand)}
+.tabs button[aria-pressed="true"]:hover{color:#fff}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem}
 caption{text-align:left;padding:14px 16px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
@@ -159,6 +161,7 @@ tr[hidden]{display:none}
 .field .opt{font-weight:400;color:var(--fg3)}
 input::placeholder,textarea::placeholder{color:#6B7389;opacity:1}
 input,select,textarea{width:100%;font:400 1rem var(--sans);color:var(--fg);background:#fff;border:1px solid #C9CEDA;border-radius:10px;min-height:48px;padding:10px 12px}
+select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23434B5E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px}
 textarea{min-height:88px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px solid rgba(130,0,118,.25);outline-offset:0}
 .field.invalid input,.field.invalid select{border-color:var(--no)}
@@ -194,6 +197,31 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
 .sticky-cta .btn{flex:1;min-height:46px;padding:10px;font-size:.92rem}
 @media (max-width:640px){.sticky-cta{display:flex}body{padding-bottom:72px}}
+/* pricing cards */
+.price-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr}}
+.pcard{border-radius:18px;padding:28px}
+.pcard-sm{background:#fff;border:2px solid var(--brand);border-top-width:8px;border-top-color:#C71890;box-shadow:0 18px 40px rgba(130,0,118,.14)}
+.pcard-other{background:#F1EEF4;border:1px solid var(--line)}
+.pill{display:inline-block;font:700 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:#FBE4F4;border-radius:999px;padding:5px 14px;margin:0 0 14px}
+.pill-grey{color:var(--fg2);background:#E4E0EA}
+.pcard h3{font-size:1.35rem;margin-bottom:12px}
+.prow-list{list-style:none;margin:0;padding:0}
+.prow{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.prow > div{display:flex;flex-direction:column;gap:3px}
+.pname{font-weight:700;color:var(--ink)}
+.pdesc{font-size:.9rem;color:var(--fg3);line-height:1.5}
+.pval{font-size:1.2rem;font-weight:800;color:var(--brand);white-space:nowrap}
+.pcard-other .pval{color:var(--ink)}
+.prow-hl{background:#FBE4F4;border:0;border-radius:12px;padding:16px;margin-top:6px}
+.prow-hl + *{border-top:0}
+.pnote{font-size:.88rem;color:var(--fg2);margin:16px 0 0}
+.req{color:var(--no);margin-left:2px}
+/* lavender accents */
+.card{transition:box-shadow .15s,border-color .15s}
+.card:hover{border-color:#E2C6DD;box-shadow:0 10px 24px rgba(130,0,118,.08)}
+.grid-4 .card{border-top:3px solid #E9A6E2}
+thead th:nth-child(2),tbody td:nth-child(2){background:#FCF4FA}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">
@@ -378,7 +406,7 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
             <tr class="group" data-cat="service"><th colspan="3" scope="colgroup">Who does the work</th></tr>
             <tr data-cat="service"><th scope="row">Build and maintenance</th><td><span class="mk y" aria-hidden="true">✓</span>Engineers integrate, train, tune and maintain it</td><td><span class="mk n" aria-hidden="true">✕</span>Self-serve; Professional Services billed hourly on request</td></tr>
             <tr data-cat="service"><th scope="row">Onboarding</th><td><span class="mk y" aria-hidden="true">✓</span>$100 one-time on Standard, included on Enterprise</td><td><span class="mk p" aria-hidden="true">~</span>Custom-priced add-on; excludes building chatbots</td></tr>
-            <tr data-cat="service"><th scope="row">WhatsApp Business API</th><td><span class="mk y" aria-hidden="true">✓</span>Application, verification and setup handled; works on your existing number</td><td><span class="mk y" aria-hidden="true">✓</span>Meta partner and Business Solution Provider</td></tr>
+            <tr data-cat="service"><th scope="row">WhatsApp Business API</th><td><span class="mk y" aria-hidden="true">✓</span>Meta Business Partner: application, verification and setup handled; works on your existing number</td><td><span class="mk y" aria-hidden="true">✓</span>Meta partner and Business Solution Provider</td></tr>
             <tr class="group" data-cat="channels"><th colspan="3" scope="colgroup">Channels and voice</th></tr>
             <tr data-cat="channels"><th scope="row">Channels</th><td><span class="mk y" aria-hidden="true">✓</span>WhatsApp, Facebook, Instagram, Google Maps, email, your own app or site (SDK)</td><td><span class="mk p" aria-hidden="true">~</span>WhatsApp, Instagram, Facebook, TikTok, web widget; RCS and SMS on higher plans</td></tr>
             <tr data-cat="channels"><th scope="row">Email inbox</th><td><span class="mk y" aria-hidden="true">✓</span>Email lands in the same inbox</td><td><span class="mk n" aria-hidden="true">✕</span>Not listed as an inbox channel</td></tr>
@@ -457,27 +485,26 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
         <h2 id="price-h">What each costs, in US dollars</h2>
         <p class="muted">WATI plans step up by seats, contacts and automation limits, with Meta fees charged separately. Support.Monster bundles a message allowance and offers managed service plans with no platform fee.</p>
       </div>
-      <div class="grid-2">
-        <div class="card fit sm">
-          <h3>Support.Monster</h3>
-          <ul class="plan-list">
-            <li><span>Standard: 25,000 messages, 2 workspaces, 5 seats</span><b>$50/mo</b></li>
-            <li><span>Managed service plans (no platform fee)</span><b>From $450/mo</b></li>
-            <li><span>Enterprise: 200,000+ messages, custom SLA</span><b>Custom</b></li>
-            <li><span>Extra messages</span><b>$25 per 10,000</b></li>
-            <li><span>Onboarding (Standard)</span><b>$100 one-time</b></li>
+      <div class="price-grid">
+        <div class="pcard pcard-sm">
+          <p class="pill">Support.Monster</p>
+          <h3>Plans that scale with you</h3>
+          <ul class="prow-list">
+            <li class="prow"><div><span class="pname">Standard</span><span class="pdesc">25,000 messages a month, 2 workspaces, 5 team members. $100 one-time onboarding.</span></div><b class="pval">$50/mo</b></li>
+            <li class="prow"><div><span class="pname">Enterprise</span><span class="pdesc">200,000+ messages a month, unlimited workspaces and team members, custom integrations, dedicated customer success manager, custom SLA.</span></div><b class="pval">Custom</b></li>
+            <li class="prow prow-hl"><div><span class="pname">Managed service plans</span><span class="pdesc">Zero platform fee. You pay only for the managed service, with our engineers building, tuning and running your account.</span></div><b class="pval">From $450/mo</b></li>
           </ul>
-          <p class="fine">Plus Meta's message charges at cost, and your LLM usage billed directly by the provider. <a href="https://support.monster/pricing">Full pricing calculator</a>.</p>
+          <p class="pnote">No markup on Meta charges. Extra messages are $25 per 10,000. Your LLM usage is billed directly by the provider. <a href="https://support.monster/pricing">See full pricing</a>.</p>
         </div>
-        <div class="card fit">
+        <div class="pcard pcard-other">
+          <p class="pill pill-grey">Compared with</p>
           <h3>WATI</h3>
-          <ul class="plan-list">
-            <li><span>Growth: 3 users, 5,000 active contacts, 2 chatbots</span><b>$39/mo yearly · $49</b></li>
-            <li><span>Pro: 5 users (+$24 each), unlimited chatbots</span><b>$79/mo yearly · $99</b></li>
-            <li><span>Business: 5 users (+$59 each), unlimited integrations</span><b>$199/mo yearly · $249</b></li>
-            <li><span>AI agents, onboarding, Professional Services</span><b>Add-ons</b></li>
+          <ul class="prow-list">
+            <li class="prow"><div><span class="pname">Growth</span><span class="pdesc">Billed yearly, or $49 monthly. 3 users with no additional users, 5,000 active contacts a month, 2 chatbots.</span></div><b class="pval">$39/mo</b></li>
+            <li class="prow"><div><span class="pname">Pro</span><span class="pdesc">Billed yearly, or $99 monthly. 5 users, extra users $24 each, 20,000 active contacts, unlimited chatbots.</span></div><b class="pval">$79/mo</b></li>
+            <li class="prow"><div><span class="pname">Business</span><span class="pdesc">Billed yearly, or $249 monthly. 5 users, extra users $59 each, unlimited integrations including Salesforce.</span></div><b class="pval">$199/mo</b></li>
           </ul>
-          <p class="fine">Plus Meta message charges from a prepaid wallet, by rate card. Several add-ons are priced on request.</p>
+          <p class="pnote">Per-message charges follow a rate card from a prepaid wallet. AI agents, dedicated onboarding and Professional Services are separate add-ons; several are priced on request.</p>
         </div>
       </div>
     </div>
@@ -491,7 +518,7 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
       </div>
       <ol class="grid-4" style="list-style:none;padding:0;margin:0">
         <li class="card"><p class="num">STEP 1</p><h3>Scope</h3><p class="muted">A 30-minute review of your channels, volumes and the systems support depends on.</p></li>
-        <li class="card"><p class="num">STEP 2</p><h3>Connect</h3><p class="muted">WhatsApp Business API set up on your existing number; CRM or helpdesk connected.</p></li>
+        <li class="card"><p class="num">STEP 2</p><h3>Connect</h3><p class="muted">As a Meta Business Partner, we set up the WhatsApp Business API on your existing number; CRM or helpdesk connected.</p></li>
         <li class="card"><p class="num">STEP 3</p><h3>Train</h3><p class="muted">Agents built on your ticket history and tuned in your customers' languages.</p></li>
         <li class="card"><p class="num">STEP 4</p><h3>Go live</h3><p class="muted">Most businesses are live within a couple of weeks, then tuned with you weekly.</p></li>
       </ol>
@@ -506,15 +533,14 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
       <div class="cv-grid">
         <div class="cv-card" id="book">
           <h3>Book a 30-Minute Deployment Review</h3>
-          <p class="req-note">All fields are required unless marked optional.</p>
           <form id="form-book" novalidate data-form="book_deployment_review">
             <div class="row">
-              <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" placeholder="e.g. Ayesha Khan" required><span class="err" id="b-name-err" aria-live="polite"></span></div>
-              <div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required><span class="err" id="b-email-err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-name">Full name<span class="req" aria-hidden="true">*</span></label><input id="b-name" name="name" autocomplete="name" placeholder="e.g. Ayesha Khan" required><span class="err" id="b-name-err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-email">Work email<span class="req" aria-hidden="true">*</span></label><input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required><span class="err" id="b-email-err" aria-live="polite"></span></div>
             </div>
             <div class="row">
-              <div class="field"><label for="b-company">Company</label><input id="b-company" name="company" autocomplete="organization" placeholder="Company name" required><span class="err" id="b-company-err" aria-live="polite"></span></div>
-              <div class="field"><label for="b-volume">Monthly conversations</label>
+              <div class="field"><label for="b-company">Company<span class="req" aria-hidden="true">*</span></label><input id="b-company" name="company" autocomplete="organization" placeholder="Company name" required><span class="err" id="b-company-err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-volume">Monthly conversations<span class="req" aria-hidden="true">*</span></label>
                 <select id="b-volume" name="volume" required>
                   <option value="">Select a range</option>
                   <option value="lt_25k">Under 25,000</option>
@@ -524,7 +550,7 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
                 </select><span class="err" id="b-volume-err" aria-live="polite"></span></div>
             </div>
             <div class="row">
-              <div class="field"><label for="b-solution">What do you need?</label>
+              <div class="field"><label for="b-solution">What do you need?<span class="req" aria-hidden="true">*</span></label>
                 <select id="b-solution" name="solution" required>
                   <option value="">Select a solution</option>
                   <option value="channels">Channels: AI on WhatsApp, social and email</option>
@@ -533,7 +559,7 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
                   <option value="dispatch">Dispatch: on-demand agent capacity</option>
                   <option value="migrate_from_wati">Migrate from WATI</option>
                 </select><span class="err" id="b-solution-err" aria-live="polite"></span></div>
-              <div class="field"><label for="b-integration">Main system to connect</label>
+              <div class="field"><label for="b-integration">Main system to connect<span class="req" aria-hidden="true">*</span></label>
                 <select id="b-integration" name="integration" required>
                   <option value="">Select a system</option>
                   <option value="salesforce">Salesforce</option>
@@ -563,13 +589,13 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
             <h3>Request a Phone Callback</h3>
             <p class="req-note">Prefer a phone call? Leave your number and we&rsquo;ll call you.</p>
             <form id="form-callback" novalidate data-form="request_phone_callback">
-              <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err" id="c-name-err" aria-live="polite"></span></div>
+              <div class="field"><label for="c-name">Name<span class="req" aria-hidden="true">*</span></label><input id="c-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err" id="c-name-err" aria-live="polite"></span></div>
               <div class="row phone">
                 <div class="field"><label for="c-cc">Country</label>
                   <select id="c-cc" name="country_code" autocomplete="tel-country-code">
                     <option value="+92">PK +92</option><option value="+971">AE +971</option><option value="+966">SA +966</option><option value="+44">UK +44</option><option value="+1">US/CA +1</option><option value="+91">IN +91</option><option value="+965">KW +965</option><option value="+974">QA +974</option><option value="+27">ZA +27</option>
                   </select></div>
-                <div class="field"><label for="c-phone">Phone number</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 1234567" required><span class="err" id="c-phone-err" aria-live="polite"></span></div>
+                <div class="field"><label for="c-phone">Phone number<span class="req" aria-hidden="true">*</span></label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 1234567" required><span class="err" id="c-phone-err" aria-live="polite"></span></div>
               </div>
               <button class="btn btn-primary" type="submit">Call my phone</button>
               <p class="fine">By requesting a call you agree to receive a call from our AI assistant or our team.</p>
@@ -587,7 +613,6 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
               <a class="btn btn-wa btn-sm" href="https://wa.me/15558419387?text=Hi!%20I%27m%20comparing%20Support.Monster%20with%20WATI." target="_blank" rel="noopener" data-demo="whatsapp">Chat on WhatsApp</a>
               <a class="btn btn-ghost btn-sm" href="https://support.monster/#demo" target="_blank" rel="noopener" data-demo="voice_web">Voice demo in browser</a>
             </div>
-            <p class="fine">Both open in a new tab. Conversations may be recorded for quality.</p>
           </div>
         </div>
       </div>
@@ -598,12 +623,24 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
     <div class="wrap" style="max-width:860px">
       <p class="eyebrow">FAQ</p>
       <h2 id="faq-h">Support.Monster vs WATI: common questions</h2>
-      <details><summary><h3>What is the best WATI alternative for teams that don't want to run the platform themselves?</h3></summary><div class="a"><p>Support.Monster is built for that case. WATI is a self-serve WhatsApp team inbox your own team sets up and runs. Support.Monster pairs the platform with engineers who connect your CRM, build the AI agents on your ticket history and keep them tuned.</p></div></details>
-      <details><summary><h3>How does WATI pricing compare with Support.Monster pricing?</h3></summary><div class="a"><p>As published in October 2026, WATI Growth is $39/month billed yearly ($49 monthly), Pro $79 ($99) and Business $199 ($249), with Meta charges from a wallet and AI agents as add-ons. Support.Monster Standard is $50/month with 25,000 messages; managed service plans start at $450/month with no platform fee, and Meta charges carry no markup.</p></div></details>
-      <details><summary><h3>Who pays for the AI model?</h3></summary><div class="a"><p>You do, directly. You choose the model, such as Claude, ChatGPT, Gemini, Grok or DeepSeek, and are billed for its usage by the provider. Our engineers manage token costs, performance and optimisation.</p></div></details>
-      <details><summary><h3>Can a human agent take over from the AI?</h3></summary><div class="a"><p>Yes. Every conversation supports human-in-the-loop handoff: your agents step in mid-chat with full context, and the customer doesn't start over.</p></div></details>
+      <details><summary><h3>What is the best WATI alternative for teams that do not want to run the platform themselves?</h3></summary><div class="a"><p>Support.Monster is a WATI alternative built for that case. WATI is a self-serve WhatsApp team inbox your own team sets up and runs. Support.Monster pairs the platform with engineers who connect your CRM, build the AI agents on your ticket history and keep them tuned.</p></div></details>
+      <details><summary><h3>How does WATI pricing compare with Support.Monster pricing?</h3></summary><div class="a"><p>As published on WATI's website in October 2026, WATI Growth is $39 a month billed yearly ($49 monthly), Pro is $79 ($99 monthly) and Business is $199 ($249 monthly), with Meta message charges paid from a wallet and AI agents sold as add-ons. Support.Monster Standard is $50 a month with 25,000 messages and $100 one-time onboarding; managed service plans start at $450 a month with no platform fee. Support.Monster adds no markup on Meta charges.</p></div></details>
+      <details><summary><h3>Who pays for the AI model with Support.Monster?</h3></summary><div class="a"><p>You choose the model, such as Claude, ChatGPT, Gemini, Grok or DeepSeek, and are billed for its usage directly. Support.Monster's engineers manage token costs, performance and optimisation.</p></div></details>
+      <details><summary><h3>Can a human agent take over from the AI?</h3></summary><div class="a"><p>Yes. Every conversation supports human-in-the-loop handoff: your agents step in mid-chat with full context, and the customer does not start over.</p></div></details>
       <details><summary><h3>Does Support.Monster handle Urdu and other voice notes?</h3></summary><div class="a"><p>Yes. Messages and voice notes in any language, including Urdu, are transcribed, translated and answered in the customer's own language.</p></div></details>
-      <details><summary><h3>Can I move from WATI and keep my WhatsApp number?</h3></summary><div class="a"><p>Yes. We handle the WhatsApp Business API setup and can run on your existing number. Most businesses are live within a couple of weeks, depending on Meta verification and how many systems we connect.</p></div></details>
+      <details><summary><h3>Can I move from WATI to Support.Monster and keep my WhatsApp number?</h3></summary><div class="a"><p>Yes. Support.Monster handles the WhatsApp Business API setup and can run on your existing WhatsApp Business number. Most businesses are live within a couple of weeks, depending on Meta verification and how many systems are connected.</p></div></details>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="final-h">
+    <div class="wrap" style="text-align:center;max-width:760px">
+      <h2 id="final-h">Ready to see it on your own stack?</h2>
+      <p class="muted">Book a 30-minute review and we'll scope what Support.Monster would look like for your channels, systems and volumes.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn btn-primary" href="#book" data-cta="book_deployment_review" data-cta-location="final">Book a 30-Minute Deployment Review</a>
+        <a class="btn btn-ghost" href="#callback" data-cta="request_phone_callback" data-cta-location="final">Request a Phone Callback</a>
+        <a class="btn btn-ghost" href="#demo" data-cta="start_live_ai_demo" data-cta-location="final">Try the Live AI Agent</a>
+      </div>
     </div>
   </section>
 

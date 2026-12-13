@@ -19,7 +19,7 @@ assets/js/tracking.js → UTM / referrer attribution + smTrack() dataLayer helpe
 assets/js/page.js     → forms, table filter, CTA / chat / demo / scroll events
 assets/fonts/         → self-hosted Plus Jakarta Sans (latin, variable, 27 KB)
 assets/img/           → logo (WebP), favicon
-robots.txt, sitemap.xml, _redirects, _headers, vercel.json
+robots.txt, sitemap.xml, llms.txt, _redirects, _headers, vercel.json
 (brief/ — the PDF and GSC export — is git-ignored: it is Bykea's data, not for a public repo)
 ```
 
@@ -49,4 +49,4 @@ Re-run Lighthouse against the live URL afterwards (`npx lighthouse <url> --form-
 - **No backend.** Both forms validate client-side, push the conversion event to `dataLayer` and show a success state. The booking success state links to Support.Monster's real Calendly. In production, POST to the CRM; see *Closing the loop* in `TRACKING_SPEC.md`.
 - **GTM placeholder:** replace `GTM-XXXXXXX` in `vs-wati/index.html`. Until then the loader stays off on purpose, so the page doesn't request a container that doesn't exist (which would also cost Best Practices points).
 - **Facts:** every Support.Monster fact (pricing, integrations, LLM billing, handoff, Urdu voice notes, Meta Business Partner, setup time) comes from the live site on 12 Dec 2026. WATI facts are from support.monster's own sourced comparison (reviewed Oct 2026). No figures, client names or metrics were invented.
-- **Lighthouse (mobile, local, simulated throttling):** see the report in `lighthouse/`. CLS is 0: explicit image dimensions, `font-display: swap` with a metric-matched fallback, and nothing injected above the fold.
+- **Lighthouse (mobile, local, simulated throttling):** see the report in `lighthouse/`. CLS is 0: explicit image dimensions, `font-display: optional` with a preloaded font, so the text never reflows, and nothing injected above the fold.

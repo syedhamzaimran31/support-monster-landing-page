@@ -1,0 +1,17 @@
+# Support.Monster
+
+> Support.Monster, by Bykea, is managed AI customer support: full-time or fractional engineers who integrate, tune and maintain the AI behind a company's customer support on WhatsApp, voice calls, existing telephony and existing CRMs.
+
+Key facts:
+- Engineers integrate CRMs and databases (Salesforce, Zendesk, Shopify, Genesys, BigQuery, AWS, Zoho, HubSpot, Freshdesk, Microsoft Dynamics 365, custom stacks), train agents on the customer's ticket history, report on QA and deflection, and maintain the setup.
+- Customers choose the LLM (Claude, ChatGPT, Gemini, Grok, DeepSeek and others) and are billed for its usage directly; Support.Monster manages token costs and optimisation.
+- Human-in-the-loop handoff on every conversation.
+- Voice notes in any language, including Urdu, are transcribed, translated and answered in the customer's language.
+- Meta Business Partner; no markup on Meta's WhatsApp charges.
+- Pricing: Standard $50/month (25,000 messages); managed service plans from $450/month with no platform fee; Enterprise priced to volume.
+
+## Pages
+- [Support.Monster vs WATI](https://support.monster/vs-wati): WATI alternative, pricing and feature comparison
+- [All comparisons](https://support.monster/compare)
+- [Pricing](https://support.monster/pricing)
+- [Home](https://support.monster/)
