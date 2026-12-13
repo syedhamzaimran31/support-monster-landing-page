@@ -173,7 +173,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px so
 button[aria-busy="true"]{opacity:.7;cursor:progress}
 .fine{font-size:.8rem;color:var(--fg3);margin:10px 0 0}
 .success{border:2px solid var(--ok);background:#F0FAF4;border-radius:12px;padding:18px}
-.success h4{margin:0 0 6px;color:var(--ok);font-size:1.05rem}
+.success .success-title{margin:0 0 6px;color:var(--ok);font-size:1.05rem;font-weight:700}
 .success p{margin:0 0 10px}
 .demo-links{display:flex;flex-wrap:wrap;gap:10px}
 /* faq */
@@ -578,7 +578,7 @@ thead th:nth-child(2),tbody td:nth-child(2){background:#FCF4FA}
             <p class="fine">We use these details only to prepare your review. <a href="https://support.monster/privacy">Privacy policy</a>.</p>
           </form>
           <div class="success" id="book-success" hidden tabindex="-1">
-            <h4>Thanks, your request is in.</h4>
+            <p class="success-title">Thanks, your request is in.</p>
             <p>Pick a 30-minute slot now and we'll come prepared with a scope for your stack.</p>
             <a class="btn btn-primary btn-sm" href="https://calendly.com/maayr" target="_blank" rel="noopener" data-track="calendly_open">Choose a time (opens in a new tab)</a>
           </div>
@@ -601,7 +601,7 @@ thead th:nth-child(2),tbody td:nth-child(2){background:#FCF4FA}
               <p class="fine">By requesting a call you agree to receive a call from our AI assistant or our team.</p>
             </form>
             <div class="success" id="callback-success" hidden tabindex="-1">
-              <h4>We'll call you shortly.</h4>
+              <p class="success-title">We'll call you shortly.</p>
               <p>Keep your phone nearby. The call comes from Support.Monster.</p>
             </div>
           </div>
