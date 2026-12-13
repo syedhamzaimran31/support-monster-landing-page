@@ -8,7 +8,7 @@ Thank you for the case study. My submission is below.
 1. **Live deployed URL:** [LIVE_URL]/vs-wati/
 2. **Public Git repository:** [REPO_URL]
    (code, `sitemap.xml`, `robots.txt`, `GROWTH_PLAN.md`, `TRACKING_SPEC.md`)
-3. **Mobile Lighthouse report:** [REPO_URL]/blob/main/lighthouse/vs-wati-mobile.report.html (screenshot attached). Scores (local run): Performance 95, Accessibility 100, Best Practices 100, SEO 100. [Update after re-running on the live URL.]
+3. **Mobile Lighthouse report:** [REPO_URL]/blob/main/lighthouse/vs-wati-mobile.report.html (screenshot attached). Scores (local run): Performance 96, Accessibility 100, Best Practices 100, SEO 100. [Update after re-running on the live URL.]
 4. **AI workflow note:**
    - Used Claude Code to read the brief and GSC export, crawl support.monster, draft the page and docs, and run Lighthouse and browser checks.
    - Every Support.Monster fact (pricing, integrations, direct LLM billing, Urdu voice notes, Meta Business Partner) is taken from the live site; nothing was invented, and unverifiable claims were removed.

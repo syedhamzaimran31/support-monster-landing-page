@@ -42,7 +42,7 @@ window.SM_GTM_ID = 'GTM-XXXXXXX';
 @font-face{font-family:"Jakarta Fallback";src:local("Arial");size-adjust:104%;ascent-override:94%;descent-override:24%;line-gap-override:0%}
 :root{--ink:#2E0129;--fg:#111827;--fg2:#434B5E;--fg3:#5B6478;--mist:#F4F6FB;--cloud:#EEF1F7;--line:#E3E6EE;--white:#fff;--brand:#820076;--brand2:#C71890;--grad:linear-gradient(135deg,#820076 0%,#C71890 100%);--ok:#0F7B4A;--warn:#8A5A00;--no:#B42318;--wa:#0B6E3A;--r:14px;--sans:"Plus Jakarta Sans","Jakarta Fallback",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px;scroll-padding-bottom:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--fg);background:var(--white);overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
@@ -154,17 +154,20 @@ tr[hidden]{display:none}
 .cv-card{background:#fff;color:var(--fg);border-radius:var(--r);padding:24px}
 .cv-card h3{color:var(--ink)}
 .cv-side{display:grid;gap:20px;align-content:start}
-.field{margin:0 0 14px}
+.field{margin:0 0 6px}
 .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--ink)}
 .field .opt{font-weight:400;color:var(--fg3)}
+input::placeholder,textarea::placeholder{color:#6B7389;opacity:1}
 input,select,textarea{width:100%;font:400 1rem var(--sans);color:var(--fg);background:#fff;border:1px solid #C9CEDA;border-radius:10px;min-height:48px;padding:10px 12px}
 textarea{min-height:88px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px solid rgba(130,0,118,.25);outline-offset:0}
 .field.invalid input,.field.invalid select{border-color:var(--no)}
-.err{display:block;min-height:1.2em;color:var(--no);font-size:.82rem;margin-top:4px}
+.err{display:block;min-height:1.25rem;color:var(--no);font-size:.82rem;margin-top:4px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row.phone{grid-template-columns:132px 1fr}
 @media (max-width:480px){.row{grid-template-columns:1fr}.row.phone{grid-template-columns:112px 1fr}}
+.req-note{font-size:.85rem;color:var(--fg3);margin:-4px 0 14px}
+button[aria-busy="true"]{opacity:.7;cursor:progress}
 .fine{font-size:.8rem;color:var(--fg3);margin:10px 0 0}
 .success{border:2px solid var(--ok);background:#F0FAF4;border-radius:12px;padding:18px}
 .success h4{margin:0 0 6px;color:var(--ok);font-size:1.05rem}
@@ -315,6 +318,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px so
             <li>You pay your LLM directly</li>
             <li>Human handoff on every chat</li>
           </ul>
+          <p class="fine" style="margin-top:14px">Comparing costs? <a href="#pricing" data-cta="view_pricing" data-cta-location="hero">See WATI pricing vs Support.Monster pricing</a>.</p>
         </div>
         <aside class="answer" aria-labelledby="quick-answer">
           <h2 id="quick-answer">The short answer</h2>
@@ -502,13 +506,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px so
       <div class="cv-grid">
         <div class="cv-card" id="book">
           <h3>Book a 30-Minute Deployment Review</h3>
+          <p class="req-note">All fields are required unless marked optional.</p>
           <form id="form-book" novalidate data-form="book_deployment_review">
             <div class="row">
-              <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" required><span class="err" id="b-name-err" aria-live="polite"></span></div>
-              <div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" autocomplete="email" required><span class="err" id="b-email-err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" placeholder="e.g. Ayesha Khan" required><span class="err" id="b-name-err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required><span class="err" id="b-email-err" aria-live="polite"></span></div>
             </div>
             <div class="row">
-              <div class="field"><label for="b-company">Company</label><input id="b-company" name="company" autocomplete="organization" required><span class="err" id="b-company-err" aria-live="polite"></span></div>
+              <div class="field"><label for="b-company">Company</label><input id="b-company" name="company" autocomplete="organization" placeholder="Company name" required><span class="err" id="b-company-err" aria-live="polite"></span></div>
               <div class="field"><label for="b-volume">Monthly conversations</label>
                 <select id="b-volume" name="volume" required>
                   <option value="">Select a range</option>
@@ -542,7 +547,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px so
                   <option value="none">None yet</option>
                 </select><span class="err" id="b-integration-err" aria-live="polite"></span></div>
             </div>
-            <div class="field"><label for="b-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="b-notes" name="notes" maxlength="1000"></textarea></div>
+            <div class="field"><label for="b-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="b-notes" name="notes" maxlength="1000" placeholder="Channels you use today, current tool (e.g. WATI), languages, go-live date"></textarea></div>
             <button class="btn btn-primary" type="submit">Book my deployment review</button>
             <p class="fine">We use these details only to prepare your review. <a href="https://support.monster/privacy">Privacy policy</a>.</p>
           </form>
@@ -556,14 +561,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px so
         <div class="cv-side">
           <div class="cv-card" id="callback">
             <h3>Request a Phone Callback</h3>
+            <p class="req-note">Prefer a phone call? Leave your number and we&rsquo;ll call you.</p>
             <form id="form-callback" novalidate data-form="request_phone_callback">
-              <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required><span class="err" id="c-name-err" aria-live="polite"></span></div>
+              <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err" id="c-name-err" aria-live="polite"></span></div>
               <div class="row phone">
                 <div class="field"><label for="c-cc">Country</label>
                   <select id="c-cc" name="country_code" autocomplete="tel-country-code">
                     <option value="+92">PK +92</option><option value="+971">AE +971</option><option value="+966">SA +966</option><option value="+44">UK +44</option><option value="+1">US/CA +1</option><option value="+91">IN +91</option><option value="+965">KW +965</option><option value="+974">QA +974</option><option value="+27">ZA +27</option>
                   </select></div>
-                <div class="field"><label for="c-phone">Phone number</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required><span class="err" id="c-phone-err" aria-live="polite"></span></div>
+                <div class="field"><label for="c-phone">Phone number</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 1234567" required><span class="err" id="c-phone-err" aria-live="polite"></span></div>
               </div>
               <button class="btn btn-primary" type="submit">Call my phone</button>
               <p class="fine">By requesting a call you agree to receive a call from our AI assistant or our team.</p>
