@@ -7,7 +7,7 @@ A rebuilt, conversion-focused **`/vs-wati`** page for [support.monster](https://
 | Page build (50%) | [`vs-wati/index.html`](vs-wati/index.html), [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml), [`favicon.ico`](favicon.ico) |
 | 90-day plan (25%) | [`GROWTH_PLAN.md`](GROWTH_PLAN.md) |
 | Tracking spec + code (25%) | [`TRACKING_SPEC.md`](TRACKING_SPEC.md), [`assets/js/tracking.js`](assets/js/tracking.js), [`assets/js/page.js`](assets/js/page.js) |
-| Lighthouse (mobile) | [`lighthouse/vs-wati-mobile.report.html`](lighthouse/vs-wati-mobile.report.html) (+ `.json`) |
+| Lighthouse (mobile) | Live URL: [`lighthouse/vs-wati-mobile-live.report.html`](lighthouse/vs-wati-mobile-live.report.html) (99 / 100 / 100 / 100). PageSpeed Insights on the live URL: 100 / 100 / 100 / 100. Local build: [`lighthouse/vs-wati-mobile.report.html`](lighthouse/vs-wati-mobile.report.html) |
 | AI workflow note | [`AI_WORKFLOW.md`](AI_WORKFLOW.md) |
 
 ## Structure

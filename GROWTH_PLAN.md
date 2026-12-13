@@ -39,7 +39,7 @@ Why this page, of all of them:
 3. **The buyer is ready to talk.** Someone comparing a named competitor's pricing is a few days from a call. That is the shortest path to the North Star.
 4. **It is a template.** The same structure becomes the programmatic engine in section 3 (`/vs-respond-io`, `/vs-interakt`, `/vs-zendesk`, then more).
 
-What changed against the live page: an intent-matched title and H1; a direct-definition paragraph and a "short answer" box above the fold (made for AI extraction); a filterable 20-row comparison table; pricing moved up; the homepage E-E-A-T proof brought onto the page; three working conversion paths (booking form with solution and integration capture, phone callback, live AI on WhatsApp or voice) plus a sticky mobile bar; full JSON-LD (Organization, WebPage, Service with offers, BreadcrumbList, FAQPage); and full dataLayer tracking. Result (local mobile Lighthouse): Performance 96, Accessibility 100, Best Practices 100, SEO 100, CLS 0.
+What changed against the live page: an intent-matched title and H1; a direct-definition paragraph and a "short answer" box above the fold (made for AI extraction); a filterable 20-row comparison table; pricing moved up; the homepage E-E-A-T proof brought onto the page; three working conversion paths (booking form with solution and integration capture, phone callback, live AI on WhatsApp or voice) plus a sticky mobile bar; full JSON-LD (Organization, WebPage, Service with offers, BreadcrumbList, FAQPage); and full dataLayer tracking. Result on the live URL: PageSpeed Insights mobile 100 / 100 / 100 / 100; Lighthouse CLI mobile 98–99 / 100 / 100 / 100 (report in `lighthouse/vs-wati-mobile-live.report.html`), CLS 0.
 
 ### Deprioritised, on purpose
 
