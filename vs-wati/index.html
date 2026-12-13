@@ -60,7 +60,7 @@ p{margin:0 0 1em}
 .eyebrow{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 .75rem}
 .muted{color:var(--fg3)}
 /* header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.4) blur(10px)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .site-header nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 .site-header nav a{color:var(--fg2);text-decoration:none;font-weight:600;font-size:.95rem}
@@ -245,6 +245,8 @@ thead th:nth-child(2),tbody td:nth-child(2){background:#FCF4FA}
 .method li::before{content:"\2713";position:absolute;left:0;color:var(--ok);font-weight:800}
 .info-foot{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--fg3);margin:0;padding-top:14px;border-top:1px solid #EBD3E6}
 .info-foot .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+/* render below-the-fold sections lazily to cut initial style/layout work */
+section.block,.disclaimer,.site-footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">
